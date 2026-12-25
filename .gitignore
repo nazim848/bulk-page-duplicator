@@ -1,1 +1,8 @@
 .claude/
+
+# Secrets and database dumps
+.env
+.env.*
+*.key
+*.pem
+*.sql
