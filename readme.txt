@@ -1,192 +1,167 @@
-=== Bulk Page Duplicator ===
+=== Duplicate Page & Post – Page Duplicator with Bulk Copy ===
 Contributors: nazim848
 Donate link: https://buymeacoffee.com/nazim848
-Tags: duplicate page, bulk duplicate, page generator, clone, duplicate post
+Tags: duplicate page, duplicate post, clone page, clone post, bulk duplicate
 Requires at least: 5.0
-Tested up to: 7.1
-Stable tag: 1.3.0
+Tested up to: 7.2
+Stable tag: 1.4.0
 Requires PHP: 7.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-Duplicate pages in one click, generate hundreds from a template, and keep them up to date with Page Generators and Template Sync.
+Duplicate any page, post or custom post type with one click. Clone one item as a draft, or bulk duplicate pages from a template.
 
 == Description ==
-Bulk Page Duplicator turns one page into many. Duplicate any page or post in a single click, or build a template once (for example "Plumber in London") and generate a page for every city, service or product, with your text replaced on each one.
+Need to duplicate a page? Hover over it, click **Duplicate**, and you have a new draft with the same content, images, fields and layout. No copying and pasting, and no rebuilding.
 
-When the template changes, push the change to every generated page with Template Sync, and keep your list of cities in a reusable Page Generator so adding a new one is a single click.
-
-Import CSV column headers as named placeholders such as `{{city}}`, replace text in custom fields, and build an "Areas we serve" hub with the Generated Pages List block or shortcode. WP-CLI commands let you run generators and template syncs from the command line.
+It works the same way when you want to duplicate a post or a custom post type. When you need more than one copy, you can duplicate a whole selection, or turn one page into many with different text on each.
 
 Every feature is free.
 
-= Who it is for =
-* Agencies and site owners building location, service or landing pages at scale.
-* SEO teams who need titles, descriptions and metadata replaced on every page.
-* Anyone who just wants a quick "Duplicate" link for pages, posts and custom post types.
+= Duplicate a page or post in one click =
+You will find the Duplicate link wherever you are working:
 
-= One-click duplication =
-* "Duplicate" link in the Pages and Posts lists, the admin bar, the classic editor and the block editor.
-* "Duplicate" bulk action to copy several selected items at once.
-* Copies content, custom fields, featured image, categories, tags and page builder data. Copies are saved as drafts.
+* In the Pages and Posts lists, under each title.
+* In the block editor and the classic editor.
+* In the admin bar, while viewing or editing a page.
+* In the Bulk actions menu, to clone several items at once.
 
-= Bulk generation =
-* Pick a template, enter the text to replace (for example `London`, or `London, UK` for several placeholders) and add one line of values per page.
-* Paste values or import a `.csv` / `.txt` file. Quoted CSV values can contain commas; column headers can become named placeholders such as `{{city}}` and `{{phone_number}}`.
-* Replaces text in titles, slugs, content, excerpts, custom fields, page builder data and SEO fields. The placeholder exactly as typed inserts the value exactly as entered (`London` → `iPhone Town`); other case variants get matching case (`LONDON` → `IPHONE TOWN`).
-* Choose draft or published, a parent page, categories and tags, and whether to copy the featured image and the template's terms.
-* Dry Run preview, live progress with ETA, a results log with CSV export, and one-click rollback of a whole run.
-* Works with pages, posts and any public custom post type. Existing slugs are skipped, never overwritten.
+= What gets copied =
+* Content, excerpt, parent page, page template and menu order.
+* Featured image, categories, tags and other terms.
+* Custom fields, including ACF and Meta Box.
+* Page builder layouts: Elementor, Beaver Builder and Bricks.
+* SEO titles and descriptions: Yoast SEO, Rank Math, All in One SEO and SEOPress.
 
-= Page Generators =
-* Save a template, its placeholders and its list of values as a generator (`Tools > Page Generators`, or `Save as Generator` on the bulk screen).
-* Run it again at any time: only missing pages are created.
-* Edit a value and its page is updated in place; remove a value and its page is moved to the trash (after confirmation).
-* See every value with its page, status and edit/view links. Pages you created earlier from the same template are linked, not duplicated.
+The original is never changed.
 
-= Template Sync =
-* Edit the template, then click `Sync changes` in its `Bulk Page Duplicator` box in the editor.
-* Choose what to push: content, excerpt, custom fields, page builder data, SEO meta, featured image, page template, terms, and (with confirmation) titles or slugs.
-* Preview which pages will change. Pages edited by hand since they were generated are skipped unless you choose to overwrite them.
-* A revision is saved before each page changes, including page builder data, so any sync can be undone from the Revisions screen.
+= Choose how duplicate pages and posts are made =
+Under `Settings > Page Duplicator` you can set:
 
-= Generated Pages List =
-* Add the "Generated Pages List" block to a hub page and choose a template or generator, sort order, columns and excerpts.
-* Or use `[bpd_generated_pages template="123" columns="3" orderby="title" show_excerpt="yes"]`. Replace `123` with your template ID, or use `generator="45"` to select a generator instead.
-* With neither ID set, a generated page lists its siblings and a template lists its generated pages. The current page is excluded by default.
-* Lists published items only, with 100 items by default. Set `limit="500"` for the maximum of 500 items; columns range from 1 to 4.
+* The status of the copy: draft, pending review, private or published.
+* Text to add before or after the title, such as "(Copy)".
+* Whether to stay on the list or open the copy in the editor.
+* Which post types show the Duplicate link, and which user roles can use it.
 
-= WP-CLI =
-Run commands as a WordPress administrator with `--user=<ID-or-login>`:
+= Bulk duplicate pages with different text =
+Creating a page for every city, service or product? Build one page as a template, enter the text to replace, and add one line for each new page. The plugin replaces that text in titles, slugs, content, custom fields, page builder data and SEO fields.
 
-* List generators: `wp bulk-page-duplicator generator list --user=admin`
-* Preview a generator run: `wp bulk-page-duplicator generator run 45 --dry-run --user=admin`
-* Run a generator: `wp bulk-page-duplicator generator run 45 --user=admin`. Add `--no-update` to create missing pages without updating changed rows.
-* Preview a template sync: `wp bulk-page-duplicator sync 123 --fields=content,excerpt --dry-run --user=admin`. Remove `--dry-run` to apply it; add `--overwrite-edited` only if you want to replace hand-edited pages too.
+* Paste your values or import a CSV file.
+* Preview every title and slug with a dry run before anything is created.
+* Undo a whole run from Recent Operations.
 
-Replace the example IDs and `admin` with your own template, generator and administrator account.
+= Keep your copies up to date =
+* **Page Generators** save a template and its list of values, so you can add new pages later.
+* **Template Sync** pushes changes in the template to the pages made from it. You see a preview first, and pages edited by hand are skipped unless you choose otherwise.
+* **Generated Pages List** is a block and shortcode for "Areas we serve" style pages.
+* **WP-CLI commands** run generators and syncs from the command line.
 
-= Works with =
-* Page builders: Elementor, Beaver Builder, Bricks.
-* SEO plugins: Yoast SEO, Rank Math, All in One SEO, SEOPress.
+== Installation ==
+1. In your WordPress admin, go to `Plugins > Add New Plugin` and search for "Duplicate Page & Post – Page Duplicator with Bulk Copy".
+2. Click `Install Now`, then `Activate`.
+3. Go to `Pages > All Pages`, hover over a page and click `Duplicate`.
 
-== How It Works ==
-1. Go to `Tools > Bulk Page Duplicator`.
-2. Choose a post type and select the template.
-3. Enter the placeholder text, for example `London` or `London, UK`.
-4. Add one line of replacement values per page, or import a CSV/TXT file.
-5. Choose where to replace text (title, slug, content, custom fields, page builder data, SEO data) and the other options.
-6. Click `Dry Run (Preview)` to check the result, then `Start Duplication`.
-7. Review the Results Log. Use Recent Operations to roll back a run if needed, or `Save as Generator` to manage these pages later.
+To change how copies are made, go to `Settings > Page Duplicator`. To create many pages from a template, go to `Tools > Bulk Duplicate`.
 
-== CSV/TXT Format Guide ==
+== Frequently Asked Questions ==
 
-= Single placeholder =
-If the placeholder is `London`, use one value per line:
+= How do I duplicate a page in WordPress? =
+Go to `Pages > All Pages`, hover over the page and click `Duplicate`. The copy appears in the list as a draft. You can also click `Duplicate` in the admin bar or in the editor, which opens the copy straight away.
 
-    New York
-    Paris
-    Chicago
+= How do I duplicate a post? =
+The same way: go to `Posts > All Posts`, hover over the post and click `Duplicate`. Its categories, tags and featured image are copied too.
 
-= Multiple placeholders and quoted values =
-If the placeholders are `London, UK`, each line must contain matching comma-separated values. Wrap a value containing a comma in double quotes:
+= Can I duplicate several pages at once? =
+Yes. Tick the pages in the list, choose `Duplicate` from the Bulk actions menu and click `Apply`.
 
-    New York, USA
-    "Paris, France", EU
-    Toronto, Canada
+= Can I duplicate an Elementor page? =
+Yes. The Elementor layout is copied with the page. Beaver Builder and Bricks layouts are copied too.
 
-One line creates one item. Empty lines are ignored; quoted fields containing line breaks are not supported.
+= Can I duplicate custom post types? =
+Yes, any public custom post type. WooCommerce products are the exception, because WooCommerce has its own Duplicate link that handles SKUs.
 
-= Column headers and named placeholders =
-When importing a CSV, the plugin offers to turn a first row of column names into placeholders. For example:
+= Can I publish the copy straight away? =
+Yes. Choose "Published" under `Settings > Page Duplicator`. People who are not allowed to publish still get a draft.
+
+= Can I remove "(Copy)" from the title? =
+Yes. Clear "Text after the title" under `Settings > Page Duplicator`, or replace it with your own text.
+
+= Who can duplicate pages and posts? =
+Anyone who can edit an item and create new items of that type. You can switch this off for individual roles in the settings. Bulk Duplicate, Page Generators and Template Sync are for administrators only.
+
+= How do I create many pages with different text? =
+1. Go to `Tools > Bulk Duplicate` and choose your template, for example "Plumber in London".
+2. Enter the text to replace: `London`.
+3. Add one value per line: `Manchester`, `Leeds`, `Bristol`.
+4. Click `Dry Run (Preview)` to check the result, then `Start Duplication`.
+
+Pages whose slug already exists are skipped, never overwritten.
+
+= Can I replace more than one piece of text? =
+Yes. Separate the placeholders with commas, such as `London, UK`, and give each line the same number of values: `Paris, France`. Put double quotes around a value that contains a comma: `"Paris, France", EU`. Quoted values cannot contain line breaks.
+
+= What should my CSV file look like? =
+Use one row per page. If the first row has column names, the plugin offers to use them as placeholders:
 
     City,Phone Number
     Manchester,0161 496 0000
     Birmingham,0121 496 0000
 
-Accept the header suggestion to use `{{city}}, {{phone_number}}` as your placeholders. Write those tokens in your template's title, content or custom fields wherever each value should appear. The header row is removed from the replacement values when you accept it.
+Then write `{{city}}` and `{{phone_number}}` in your template wherever the values should appear.
 
-== Compatibility ==
-* WordPress 5.0 or later, tested up to 7.1.
-* PHP 7.2 or later.
-* Pages, posts and any public custom post type.
-* Page builders: Elementor, Beaver Builder, Bricks.
-* SEO plugins: Yoast SEO, Rank Math, All in One SEO, SEOPress.
+= Does replacing text keep capital letters? =
+Text matching the placeholder exactly as typed is replaced with your value exactly as entered, so "iPhone Town" stays as it is. Other versions follow the original: `LONDON` becomes `PARIS`.
 
-== Installation ==
-1. Upload the plugin folder to `/wp-content/plugins/` or install via the WordPress Plugins screen.
-2. Activate `Bulk Page Duplicator` from `Plugins`.
-3. Go to `Tools > Bulk Page Duplicator`.
-4. Select your template and start generating content.
-
-== Usage Tips ==
-* Use unique placeholders (for example `CITYNAME`) to avoid accidental replacements.
-* Start with `Draft` status for review workflows.
-* Use Dry Run before large batches.
-* Keep the browser tab open during long runs for progress updates.
-* Use Recent Operations to rollback quickly if required.
-
-== Frequently Asked Questions ==
-
-= How do I duplicate a single page? =
-Hover over the page in `Pages > All Pages` and click `Duplicate`, or use `Duplicate` in the admin bar or the editor. The copy is saved as a draft with the same content, custom fields, featured image and terms.
-
-= Can I duplicate custom post types (CPTs)? =
-Yes. The plugin supports any public post type.
-
-= Does it skip duplicate slugs? =
-Yes. If a generated slug already exists for that post type, the item is skipped and logged.
-
-= Can I preview before creating content? =
-Yes. Use `Dry Run (Preview)` to see totals, created/skipped counts, titles, and slugs.
-
-= Can I undo a bulk operation? =
-Yes. Recent Operations includes rollback to delete items created by a recorded operation.
-
-= Who can use this plugin screen? =
-Users with administrative capability (`manage_options`) can run bulk duplication, Page Generators and Template Sync. Anyone who can edit an item and create items of its type can use the one-click "Duplicate" links.
+= Can I undo a bulk run? =
+Yes. Recent Operations on the Bulk Duplicate screen can delete everything a run created.
 
 = What happens to pages I edited by hand when I sync a template? =
-Template Sync detects items changed since they were generated or last synced and skips them unless you tick "Overwrite". A revision is saved before any item is changed.
+They are skipped unless you tick "Overwrite". A revision is saved before any page is changed.
 
-= Does uninstalling delete my generated pages? =
-No. Uninstalling removes the plugin's settings, history and generators, but generated pages are kept.
+= How do I list my generated pages? =
+Add the "Generated Pages List" block, or use the shortcode with your template's ID: `[bpd_generated_pages template="123" columns="3" orderby="title" show_excerpt="yes"]`. Use `generator="45"` instead to list one generator's pages. Only published items are shown, 100 by default and up to 500 with `limit="500"`.
 
-= Does this work with page builders? =
-Yes. It supports Elementor, Beaver Builder, and Bricks data replacement when present.
+= Which WP-CLI commands are available? =
+Run them as an administrator with `--user`:
 
-= Does this work with SEO plugins? =
-Yes. It supports metadata replacement for Yoast SEO, Rank Math, All in One SEO, and SEOPress.
+* `wp bulk-page-duplicator generator list --user=admin`
+* `wp bulk-page-duplicator generator run 45 --dry-run --user=admin`
+* `wp bulk-page-duplicator sync 123 --fields=content,excerpt --dry-run --user=admin`
 
-= How do I show links to my generated pages? =
-Add the "Generated Pages List" block or `[bpd_generated_pages template="123"]` shortcode to a hub page. Replace `123` with your template ID. Only published items are listed.
+Remove `--dry-run` to apply the changes. `generator run` accepts `--no-update` to leave existing pages alone, and `sync` accepts `--overwrite-edited` to replace hand-edited pages.
 
-= Can I replace text in ACF or other custom fields? =
-Yes. Select "Custom Fields" in bulk duplication or a generator, or "Custom fields" in Template Sync. It replaces text in public custom fields, including nested array values used by ACF, Meta Box and similar plugins. Internal field keys beginning with an underscore are left unchanged. Untick this option to copy custom field values without replacing their text during duplication.
+= What happened to Bulk Page Duplicator? =
+This is the same plugin with a new name. Your pages, generators and settings are unchanged, and the bulk tool is now at `Tools > Bulk Duplicate`.
 
-= Is the plugin free? =
-Yes. Every feature is included.
-
-= Is the plugin translation ready? =
-Yes. The plugin uses the `bulk-page-duplicator` text domain and includes a POT file in `languages/`.
+= Does uninstalling delete my copies? =
+No. Uninstalling removes the plugin's settings, history and generators. The pages and posts you created are kept.
 
 == Screenshots ==
 
-1. How it works: turn a template and CSV location data into individual pages, then preview, sync and roll back runs.
-2. Bulk duplication with named CSV placeholders: import column headers as {{city}} and {{phone_number}}, including quoted values containing commas, and check the live preview.
-3. Page Generators: every value with its generated page, status and edit/view links. New values are created on the next run.
-4. Template Sync: preview which pages will change. Pages edited by hand are skipped unless you choose to overwrite them.
-5. One-click "Duplicate" and "Bulk Duplicate" links in the Pages list. Copies are saved as drafts.
-6. Dry Run preview: see every title and slug before anything is created.
-7. Results log with filters and CSV export, and Recent Operations to roll back a whole run.
-8. All your Page Generators with their template, progress and last run.
-9. The editor box: "Duplicate as new draft", how many pages a template generated, and a shortcut to Template Sync.
-10. Custom field replacement: choose where placeholders are replaced, including public custom fields and nested data used by ACF and Meta Box.
-11. Generated Pages List block: choose a template or generator, set sorting and columns, and preview published pages in the editor.
-12. An "Areas we serve" page using the generated pages listing with two columns and excerpts. Appearance follows your theme; the same listing is available through a shortcode.
-13. WP-CLI: list generators, preview a generator run and dry-run a template sync with protection for manually edited pages.
+1. Duplicate a page or post with one click from the list. The copy is saved as a draft.
+2. Duplicate from the block editor while you work.
+3. Settings: choose the copy's status, title text, redirect, post types and user roles.
+4. Select several pages and duplicate them together from the Bulk actions menu.
+5. Bulk Duplicate: create many pages from one template, with different text on each.
+6. Dry run: check every title and slug before anything is created.
+7. Results log, and Recent Operations to undo a whole run.
+8. Page Generators: each value with its page. Add a value to create a new page later.
+9. Template Sync: preview which pages will change. Pages edited by hand are skipped.
+10. Generated Pages List block, for "Areas we serve" style pages.
 
 == Changelog ==
+
+= 1.4.0 =
+**New**
+
+* The plugin is now called "Duplicate Page & Post – Page Duplicator with Bulk Copy". Existing pages, generators, shortcodes and WP-CLI commands keep working.
+* Settings for one-click duplication (`Settings > Page Duplicator`): status of the copy, text before or after the title, where to go afterwards, and which post types and roles can use it.
+* "Settings" and "Bulk Duplicate" links on the Plugins screen.
+
+**Changed**
+
+* `Tools > Bulk Page Duplicator` is now `Tools > Bulk Duplicate`.
+* Tested with WordPress 7.2.
 
 = 1.3.0 =
 **New**
@@ -254,6 +229,9 @@ Yes. The plugin uses the `bulk-page-duplicator` text domain and includes a POT f
 
 == Upgrade Notice ==
 
+= 1.4.0 =
+New name and new settings for one-click duplication: copy status, title text, redirect, post types and roles. The bulk tool is now at Tools > Bulk Duplicate.
+
 = 1.3.0 =
 Adds named CSV placeholders, custom field replacement, a Generated Pages List block/shortcode and WP-CLI. Exact-case placeholders now preserve input capitalization; preview existing templates with Dry Run.
 
@@ -267,4 +245,4 @@ Security, data-integrity, rollback, compatibility, and large-site performance fi
 Major release with Dry Run preview, CSV import, rollback history, taxonomy assignment, and improved builder support.
 
 == License ==
-Bulk Page Duplicator is free software released under the GPLv2 or later.
+This plugin is free software released under the GPLv2 or later.

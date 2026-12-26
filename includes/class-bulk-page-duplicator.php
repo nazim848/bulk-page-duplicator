@@ -1423,7 +1423,7 @@ class Bulk_Page_Duplicator_Core {
 	}
 
 	/**
-	 * Create a draft copy of a single item, including its metadata, terms and featured image.
+	 * Copy a single item, including its metadata, terms and featured image.
 	 *
 	 * @param int $source_id ID of the item to copy.
 	 * @return int|WP_Error New post ID, or an error.
@@ -1438,8 +1438,7 @@ class Bulk_Page_Duplicator_Core {
 			return new WP_Error('bpd_permission', __('You do not have permission to duplicate this item.', 'bulk-page-duplicator'));
 		}
 
-		/* translators: %s: title of the item being duplicated. */
-		$title = '' !== $source->post_title ? sprintf(__('%s (Copy)', 'bulk-page-duplicator'), $source->post_title) : '';
+		$title = Bulk_Page_Duplicator_Settings::build_title($source->post_title);
 
 		/**
 		 * Filter the title given to a quick duplicate.
@@ -1493,15 +1492,41 @@ class Bulk_Page_Duplicator_Core {
 
 		update_post_meta($new_post_id, '_bpd_duplicated_from', $source->ID);
 
+		// Everything is copied before the status changes, so publish hooks see the complete item.
+		$status = $this->get_duplicate_status($source->post_type);
+		if ('draft' !== $status) {
+			$update = ['ID' => $new_post_id, 'post_status' => $status];
+			if ('private' === $status) {
+				$update['post_password'] = '';
+			}
+			wp_update_post($update);
+		}
+
 		/**
 		 * Fires after an item has been quick-duplicated.
 		 *
-		 * @param int     $new_post_id ID of the new draft.
+		 * @param int     $new_post_id ID of the copy.
 		 * @param WP_Post $source      Item that was duplicated.
 		 */
 		do_action('bpd_after_duplicate_post', $new_post_id, $source);
 
 		return $new_post_id;
+	}
+
+	/**
+	 * Status the current user's copies get: the saved setting, or draft if they cannot publish.
+	 *
+	 * @param string $post_type Post type.
+	 * @return string
+	 */
+	private function get_duplicate_status($post_type) {
+		$settings = Bulk_Page_Duplicator_Settings::get();
+		$post_type_obj = get_post_type_object($post_type);
+		if (in_array($settings['status'], ['publish', 'private'], true) && !current_user_can($post_type_obj->cap->publish_posts)) {
+			return 'draft';
+		}
+
+		return $settings['status'];
 	}
 
 	/**
@@ -1513,6 +1538,10 @@ class Bulk_Page_Duplicator_Core {
 	public function can_duplicate_post($post) {
 		$post = get_post($post);
 		if (!$post || !in_array($post->post_type, $this->get_duplicable_post_types(), true)) {
+			return false;
+		}
+
+		if (!Bulk_Page_Duplicator_Settings::is_post_type_enabled($post->post_type) || !Bulk_Page_Duplicator_Settings::current_user_allowed()) {
 			return false;
 		}
 

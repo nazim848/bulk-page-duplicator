@@ -1,38 +1,18 @@
-# WordPress.org screenshot assets
+# WordPress.org listing assets
 
-The numbered PNGs in the parent directory match the Screenshots section of
-`readme.txt`. The 1.3.0 set replaces all nine older images and adds screenshots
-10–13 for custom fields, the listing block, frontend output and WP-CLI.
+Everything here except this `source/` folder is published to the WordPress.org
+SVN `assets` directory by `deploy.sh`, from the release's Git tag. Files removed
+here are removed there too.
 
-## Resolution and capture
+- `screenshot-N.png` match the Screenshots section of `readme.txt`, in order.
+- `banner-*.png` are rendered from `source/banner.svg` (Inter 400/600/700) at a
+  1544 × 500 viewport, device scale factor 1 and 0.5.
+- `blueprints/blueprint.json` powers the listing's Live Preview.
 
-- `screenshot-1.png`: 3840 × 2160, rendered from `how-it-works.svg`.
-- Interface screenshots: fresh Chromium captures at device scale factor 2,
-  with a 1440 CSS-pixel viewport. Every exported PNG is at least 2400 pixels wide.
-- No raster enlargement, JPEG compression or AI recreation of interface text.
-- Browser chrome, staging permalinks and unrelated admin controls are excluded.
-- Screenshots show demonstration content. Frontend styling comes from the theme.
-- The CLI image presents actual command output in a styled terminal frame.
+## Screenshots
 
-To export the graphic, render the SVG at a 1920 × 1080 CSS-pixel viewport with
-device scale factor 2. Set its CSS width and height to those viewport dimensions
-before capture; its intrinsic dimensions are the final 4K dimensions.
-
-## Graphic direction
-
-The built-in imagegen tool supplied the initial visual concept using the plugin
-banner as a reference. The final graphic was redrawn as editable vector artwork
-to keep typography and connectors sharp at 4K.
-
-Prompt direction: modern three-stage template → CSV locations → generated pages
-explainer; deep navy-to-violet background, warm yellow highlights, white document
-illustrations, named placeholders, and preview/sync/rollback steps; match the
-existing plugin banner; no URLs or browser frame.
-
-## Publishing
-
-Publish only `screenshot-*.png` to the WordPress.org SVN `assets` directory,
-alongside the matching readme. Do not upload this source directory to SVN assets.
-The release script excludes `.wordpress-org` from the installable plugin archive;
-it does not copy these PNGs into SVN assets automatically, so include that step
-when preparing the explicitly authorized release from its pushed Git tag.
+- Fresh Chromium captures at device scale factor 2, at least 2400 pixels wide.
+- Use a clean, disposable WordPress with demonstration content only. Do not show
+  staging addresses, other plugins or real people.
+- Orange outlines mark the relevant control. Nothing is enlarged or redrawn.
+- 1–5 and 9 were captured for 1.4.0; 6–8 and 10 are unchanged from 1.3.0.

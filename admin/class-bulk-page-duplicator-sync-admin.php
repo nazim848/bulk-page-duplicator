@@ -93,14 +93,14 @@ class Bulk_Page_Duplicator_Sync_Admin {
 	}
 
 	/**
-	 * Keep the sync screen out of the menu; it is linked from Bulk Page Duplicator and the editor.
+	 * Keep the sync screen out of the menu; it is linked from Bulk Duplicate and the editor.
 	 */
 	public function hide_admin_page() {
 		remove_submenu_page('tools.php', self::PAGE_SLUG);
 	}
 
 	/**
-	 * Highlight Bulk Page Duplicator in the menu while on the sync screen.
+	 * Highlight Bulk Duplicate in the menu while on the sync screen.
 	 *
 	 * @param string|null $submenu_file Current submenu file.
 	 * @return string|null
@@ -193,7 +193,7 @@ class Bulk_Page_Duplicator_Sync_Admin {
 
 		add_meta_box(
 			'bpd-template-sync',
-			__('Bulk Page Duplicator', 'bulk-page-duplicator'),
+			__('Page Duplicator', 'bulk-page-duplicator'),
 			array($this, 'render_meta_box'),
 			$post_type,
 			'side',

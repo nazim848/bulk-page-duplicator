@@ -6,7 +6,10 @@ if (!defined('WP_UNINSTALL_PLUGIN')) {
 
 delete_option('bpd_batch_history');
 delete_option('bpd_sync_history');
+delete_option('bpd_duplicate_settings');
 delete_metadata('user', 0, 'bpd_preferences', '', true);
+delete_metadata('user', 0, 'bpd_duplicate_count', '', true);
+delete_metadata('user', 0, 'bpd_review_dismissed', '', true);
 
 // Remove saved generators (their settings and rows live in the generator posts' meta).
 // Generated items are kept; only their link to a generator is removed.

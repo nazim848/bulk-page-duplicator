@@ -26,7 +26,7 @@ $bulk_page_duplicator_seo_plugins = $bulk_page_duplicator_core->detect_seo_plugi
 $bulk_page_duplicator_page_builders = $bulk_page_duplicator_core->detect_page_builders();
 ?>
 <div class="wrap">
-	<h1><?php esc_html_e('Bulk Page Duplicator', 'bulk-page-duplicator'); ?></h1>
+	<h1><?php esc_html_e('Bulk Duplicate Pages & Posts', 'bulk-page-duplicator'); ?></h1>
 	<p><a href="<?php echo esc_url(admin_url('tools.php?page=bpd-template-sync')); ?>"><?php esc_html_e('Changed a template? Sync the changes to the items generated from it.', 'bulk-page-duplicator'); ?></a></p>
 	<div class="bulk-page-dup-container">
 		<div class="bulk-page-dup-panel">

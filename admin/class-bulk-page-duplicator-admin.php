@@ -32,8 +32,8 @@ class Bulk_Page_Duplicator_Admin {
 	 */
 	public function add_admin_menu() {
 		add_management_page(
-			__('Bulk Page Duplicator', 'bulk-page-duplicator'),
-			__('Bulk Page Duplicator', 'bulk-page-duplicator'),
+			__('Bulk Duplicate Pages & Posts', 'bulk-page-duplicator'),
+			__('Bulk Duplicate', 'bulk-page-duplicator'),
 			'manage_options',
 			'bulk-page-duplicator',
 			array($this, 'admin_page')
@@ -48,7 +48,11 @@ class Bulk_Page_Duplicator_Admin {
 	 */
 	public function add_action_links($links) {
 		if (current_user_can('manage_options')) {
-			array_unshift($links, sprintf('<a href="%1$s">%2$s</a>', esc_url(admin_url('tools.php?page=bulk-page-duplicator')), esc_html__('Open', 'bulk-page-duplicator')));
+			array_unshift(
+				$links,
+				sprintf('<a href="%1$s">%2$s</a>', esc_url(Bulk_Page_Duplicator_Settings_Admin::get_page_url()), esc_html__('Settings', 'bulk-page-duplicator')),
+				sprintf('<a href="%1$s">%2$s</a>', esc_url(admin_url('tools.php?page=bulk-page-duplicator')), esc_html__('Bulk Duplicate', 'bulk-page-duplicator'))
+			);
 		}
 
 		return $links;

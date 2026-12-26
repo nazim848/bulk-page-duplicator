@@ -1,28 +1,27 @@
-# Bulk Page Duplicator
+# Duplicate Page & Post – Page Duplicator with Bulk Copy
 
-Bulk Page Duplicator allows you to quickly create multiple pages by duplicating a template page and replacing a placeholder with a list of values. Supports the Elementor, Beaver Builder, and Bricks page builders and major SEO plugins (Yoast, Rank Math, AIOSEO, SEOPress).
+A free WordPress plugin to duplicate any page, post or custom post type with one click. It can also create many pages from one template, with different text on each. Formerly Bulk Page Duplicator; the slug and text domain are still `bulk-page-duplicator`.
 
-## Installation
+[View it on WordPress.org](https://wordpress.org/plugins/bulk-page-duplicator/)
 
-1. Install the plugin from the WordPress.org plugin directory, or upload it to your site.
-2. Activate the plugin through the 'Plugins' screen in WordPress.
-3. Go to Tools > Bulk Page Duplicator to use the plugin.
+## Features
 
-## Frequently Asked Questions
+- One-click Duplicate in post lists, the admin bar, the block editor and the classic editor, plus a bulk action.
+- Settings for the copy's status, title text, redirect, post types and roles (Settings > Page Duplicator).
+- Copies custom fields, terms, featured images, SEO data (Yoast, Rank Math, AIOSEO, SEOPress) and page builder layouts (Elementor, Beaver Builder, Bricks).
+- Bulk Duplicate (Tools > Bulk Duplicate): text replacement, CSV import, dry run and rollback.
+- Page Generators, Template Sync, a Generated Pages List block and WP-CLI commands.
 
-### Does this work with page builders?
-
-Yes, it supports Elementor, Beaver Builder, and Bricks. Data is duplicated and placeholder text is replaced if selected.
-
-### Does this work with SEO plugins?
-
-Yes, supports Yoast, Rank Math, AIOSEO, and SEOPress meta fields.
-
-### Is Bulk Page Duplicator translation-ready?
-
-Yes, it is fully internationalized and ready for translation. The plugin includes a POT file in the languages directory that you can use as a template for translations. We welcome contributions of new translations!
+See [readme.txt](readme.txt) for full documentation.
 
 ## Changelog
+
+### 1.4.0
+
+- New name, with one-click duplication first.
+- Settings for one-click duplication: status, title text, redirect, post types and roles.
+- Tools > Bulk Page Duplicator is now Tools > Bulk Duplicate.
+- Tested with WordPress 7.2.
 
 ### 1.3.0
 

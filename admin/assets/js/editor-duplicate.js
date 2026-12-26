@@ -4,7 +4,6 @@
 	}
 
 	const el = wp.element.createElement;
-	const __ = wp.i18n.__;
 	const PluginPostStatusInfo = (wp.editor && wp.editor.PluginPostStatusInfo) || (wp.editPost && wp.editPost.PluginPostStatusInfo);
 
 	if (!PluginPostStatusInfo) {
@@ -19,7 +18,7 @@
 				el(
 					wp.components.Button,
 					{ variant: "secondary", isSecondary: true, href: settings.url },
-					__("Duplicate as new draft", "bulk-page-duplicator")
+					settings.label
 				)
 			);
 		}

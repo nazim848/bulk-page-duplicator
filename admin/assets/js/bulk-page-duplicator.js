@@ -1398,7 +1398,7 @@ jQuery(document).ready(function ($) {
 
 			// Show browser notification
 			showNotification(
-				__("Bulk Page Duplicator", "bulk-page-duplicator"),
+				__("Bulk Duplicate", "bulk-page-duplicator"),
 				sprintf(__("Duplication complete! %s", "bulk-page-duplicator"), formatTime(totalTime))
 			);
 		}

@@ -206,6 +206,17 @@ rsync -a --delete "${BUILD_DIR}/" "${SVN_TRUNK}/" \
 	--exclude='vendor' \
 	--exclude='README.md'
 
+# Listing images and the live preview blueprint come from the same tag.
+if compgen -G "${BUILD_DIR}/.wordpress-org/*.png" >/dev/null; then
+	echo "Synchronizing listing assets..."
+	rsync -a --delete \
+		--include='/*.png' \
+		--include='/blueprints/' \
+		--include='/blueprints/*.json' \
+		--exclude='*' \
+		"${BUILD_DIR}/.wordpress-org/" "${SVN_ASSETS}/"
+fi
+
 # Remove metadata or secrets that may exist from an older deployment.
 find "$SVN_ROOT" -name '.DS_Store' -type f -delete
 find "$SVN_TRUNK" -maxdepth 1 -type f \( -name '.env' -o -name '.env.*' \) -delete

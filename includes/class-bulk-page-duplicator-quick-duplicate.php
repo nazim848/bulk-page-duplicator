@@ -58,7 +58,7 @@ class Bulk_Page_Duplicator_Quick_Duplicate {
 	}
 
 	/**
-	 * Build the Bulk Page Duplicator URL with an item preselected as the template.
+	 * Build the Bulk Duplicate URL with an item preselected as the template.
 	 *
 	 * @param WP_Post $post Template item.
 	 * @return string
@@ -119,11 +119,15 @@ class Bulk_Page_Duplicator_Quick_Duplicate {
 			wp_die(esc_html($new_post_id->get_error_message()), esc_html__('Duplicate failed', 'bulk-page-duplicator'), array('response' => 403, 'back_link' => true));
 		}
 
+		$settings = Bulk_Page_Duplicator_Settings::get();
 		$redirect = isset($_GET['redirect']) ? sanitize_key(wp_unslash($_GET['redirect'])) : 'list';
+		if ('auto' !== $settings['redirect']) {
+			$redirect = $settings['redirect'];
+		}
 		$url = 'edit' === $redirect ? get_edit_post_link($new_post_id, 'url') : '';
 		if (!$url) {
 			$url = wp_get_referer();
-			if (!$url || false !== strpos($url, 'action=bpd_duplicate_post')) {
+			if (!$url || false === strpos($url, '/edit.php')) {
 				$url = admin_url('edit.php?post_type=' . get_post_type($new_post_id));
 			}
 			$url = remove_query_arg(array('bpd_duplicated', 'bpd_new_post', 'bpd_failed'), $url);
@@ -141,6 +145,9 @@ class Bulk_Page_Duplicator_Quick_Duplicate {
 	 */
 	public function register_bulk_action($screen) {
 		if ('edit' !== $screen->base || !in_array($screen->post_type, $this->core->get_duplicable_post_types(), true)) {
+			return;
+		}
+		if (!Bulk_Page_Duplicator_Settings::is_post_type_enabled($screen->post_type) || !Bulk_Page_Duplicator_Settings::current_user_allowed()) {
 			return;
 		}
 
@@ -206,8 +213,14 @@ class Bulk_Page_Duplicator_Quick_Duplicate {
 		// phpcs:enable WordPress.Security.NonceVerification.Recommended
 
 		if ($duplicated > 0) {
-			/* translators: %d: number of items duplicated. */
-			$message = esc_html(sprintf(_n('%d item duplicated as a draft.', '%d items duplicated as drafts.', $duplicated, 'bulk-page-duplicator'), $duplicated));
+			if ($this->copies_are_drafts()) {
+				/* translators: %d: number of items duplicated. */
+				$message = sprintf(_n('%d item duplicated as a draft.', '%d items duplicated as drafts.', $duplicated, 'bulk-page-duplicator'), $duplicated);
+			} else {
+				/* translators: %d: number of items duplicated. */
+				$message = sprintf(_n('%d item duplicated.', '%d items duplicated.', $duplicated, 'bulk-page-duplicator'), $duplicated);
+			}
+			$message = esc_html($message);
 			if ($new_post_id && 1 === $duplicated && current_user_can('edit_post', $new_post_id)) {
 				$message .= sprintf(' <a href="%1$s">%2$s</a>', esc_url(get_edit_post_link($new_post_id, 'url')), esc_html__('Edit the copy', 'bulk-page-duplicator'));
 			}
@@ -219,6 +232,25 @@ class Bulk_Page_Duplicator_Quick_Duplicate {
 			$message = sprintf(_n('%d item could not be duplicated.', '%d items could not be duplicated.', $failed, 'bulk-page-duplicator'), $failed);
 			printf('<div class="notice notice-error is-dismissible"><p>%s</p></div>', esc_html($message));
 		}
+	}
+
+	/**
+	 * Whether copies are saved as drafts.
+	 *
+	 * @return bool
+	 */
+	private function copies_are_drafts() {
+		$settings = Bulk_Page_Duplicator_Settings::get();
+		return 'draft' === $settings['status'];
+	}
+
+	/**
+	 * Label for the Duplicate link in the editors.
+	 *
+	 * @return string
+	 */
+	private function get_editor_label() {
+		return $this->copies_are_drafts() ? __('Duplicate as new draft', 'bulk-page-duplicator') : __('Duplicate', 'bulk-page-duplicator');
 	}
 
 	/**
@@ -262,7 +294,7 @@ class Bulk_Page_Duplicator_Quick_Duplicate {
 		printf(
 			'<div class="misc-pub-section bpd-duplicate"><a href="%1$s">%2$s</a></div>',
 			esc_url($this->get_duplicate_url($post->ID, 'edit')),
-			esc_html__('Duplicate as new draft', 'bulk-page-duplicator')
+			esc_html($this->get_editor_label())
 		);
 	}
 
@@ -284,7 +316,8 @@ class Bulk_Page_Duplicator_Quick_Duplicate {
 		);
 		wp_set_script_translations('bulk-page-duplicator-editor', 'bulk-page-duplicator', BULK_PAGE_DUPLICATOR_PATH . 'languages');
 		wp_localize_script('bulk-page-duplicator-editor', 'bpdEditorDuplicate', array(
-			'url' => $this->get_duplicate_url($post->ID, 'edit'),
+			'url'   => $this->get_duplicate_url($post->ID, 'edit'),
+			'label' => $this->get_editor_label(),
 		));
 	}
 }
