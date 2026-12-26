@@ -10,10 +10,9 @@
 if (!defined('ABSPATH')) exit;
 ?>
 <div class="wrap bpd-generators-wrap">
-	<h1 class="wp-heading-inline"><?php esc_html_e('Page Generators', 'bulk-page-duplicator'); ?></h1>
+	<?php Bulk_Page_Duplicator_Tabs::render_header(Bulk_Page_Duplicator_Generators_Admin::PAGE_SLUG); ?>
+	<h2 class="bpd-tab-heading"><?php esc_html_e('Page Generators', 'bulk-page-duplicator'); ?></h2>
 	<a href="<?php echo esc_url(Bulk_Page_Duplicator_Generators_Admin::page_url(array('action' => 'new'))); ?>" class="page-title-action"><?php esc_html_e('Add New Generator', 'bulk-page-duplicator'); ?></a>
-	<a href="<?php echo esc_url(admin_url('tools.php?page=bulk-page-duplicator')); ?>" class="page-title-action"><?php esc_html_e('One-off Bulk Duplication', 'bulk-page-duplicator'); ?></a>
-	<hr class="wp-header-end">
 
 	<?php if (!empty($bpd_generators_notice)) : ?>
 		<div class="notice notice-<?php echo esc_attr($bpd_generators_notice['type']); ?> is-dismissible"><p><?php echo esc_html($bpd_generators_notice['message']); ?></p></div>

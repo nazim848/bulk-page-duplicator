@@ -8,7 +8,7 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-26T08:56:31+00:00\n"
+"POT-Creation-Date: 2026-12-26T10:03:46+00:00\n"
 "Project-Id-Version: Duplicate Page & Post – Page Duplicator with Bulk Copy 1.4.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/bulk-page-duplicator\n"
 "X-Domain: bulk-page-duplicator\n"
@@ -35,20 +35,23 @@ msgid "https://nazimansari.com"
 msgstr ""
 
 #: admin/class-bulk-page-duplicator-admin.php:35
-#: admin/views/admin-page.php:29
-msgid "Bulk Duplicate Pages & Posts"
-msgstr ""
-
 #: admin/class-bulk-page-duplicator-admin.php:36
-#: admin/class-bulk-page-duplicator-admin.php:54
-#: includes/class-bulk-page-duplicator-quick-duplicate.php:103
-#: admin/assets/js/bulk-page-duplicator.js:1401
-msgid "Bulk Duplicate"
+#: admin/class-bulk-page-duplicator-sync-admin.php:172
+#: admin/class-bulk-page-duplicator-tabs.php:71
+msgid "Page Duplicator"
 msgstr ""
 
 #: admin/class-bulk-page-duplicator-admin.php:53
+#: admin/class-bulk-page-duplicator-tabs.php:37
 #: admin/views/generator-edit.php:85
 msgid "Settings"
+msgstr ""
+
+#: admin/class-bulk-page-duplicator-admin.php:54
+#: admin/class-bulk-page-duplicator-tabs.php:34
+#: includes/class-bulk-page-duplicator-quick-duplicate.php:103
+#: admin/assets/js/bulk-page-duplicator.js:1401
+msgid "Bulk Duplicate"
 msgstr ""
 
 #: admin/class-bulk-page-duplicator-admin.php:117
@@ -59,8 +62,8 @@ msgstr ""
 #: admin/class-bulk-page-duplicator-admin.php:493
 #: admin/class-bulk-page-duplicator-admin.php:575
 #: admin/class-bulk-page-duplicator-admin.php:601
-#: admin/class-bulk-page-duplicator-generators-admin.php:327
-#: admin/class-bulk-page-duplicator-sync-admin.php:256
+#: admin/class-bulk-page-duplicator-generators-admin.php:326
+#: admin/class-bulk-page-duplicator-sync-admin.php:232
 #: includes/class-bulk-page-duplicator.php:26
 msgid "Security check failed"
 msgstr ""
@@ -73,10 +76,10 @@ msgstr ""
 #: admin/class-bulk-page-duplicator-admin.php:498
 #: admin/class-bulk-page-duplicator-admin.php:580
 #: admin/class-bulk-page-duplicator-admin.php:606
-#: admin/class-bulk-page-duplicator-generators-admin.php:213
-#: admin/class-bulk-page-duplicator-generators-admin.php:298
-#: admin/class-bulk-page-duplicator-generators-admin.php:331
-#: admin/class-bulk-page-duplicator-sync-admin.php:260
+#: admin/class-bulk-page-duplicator-generators-admin.php:212
+#: admin/class-bulk-page-duplicator-generators-admin.php:297
+#: admin/class-bulk-page-duplicator-generators-admin.php:330
+#: admin/class-bulk-page-duplicator-sync-admin.php:236
 #: includes/class-bulk-page-duplicator.php:31
 msgid "You do not have permission to perform this action."
 msgstr ""
@@ -84,7 +87,7 @@ msgstr ""
 #: admin/class-bulk-page-duplicator-admin.php:135
 #: admin/class-bulk-page-duplicator-admin.php:337
 #: admin/class-bulk-page-duplicator-admin.php:508
-#: admin/class-bulk-page-duplicator-generators-admin.php:168
+#: admin/class-bulk-page-duplicator-generators-admin.php:167
 #: includes/class-bulk-page-duplicator-generators.php:200
 #: includes/class-bulk-page-duplicator.php:146
 msgid "Invalid post type"
@@ -114,7 +117,7 @@ msgstr ""
 
 #: admin/class-bulk-page-duplicator-admin.php:331
 #: admin/class-bulk-page-duplicator-admin.php:467
-#: admin/class-bulk-page-duplicator-generators-admin.php:170
+#: admin/class-bulk-page-duplicator-generators-admin.php:169
 #: includes/class-bulk-page-duplicator-generators.php:209
 #: includes/class-bulk-page-duplicator-sync.php:248
 #: includes/class-bulk-page-duplicator.php:169
@@ -147,58 +150,58 @@ msgstr ""
 
 #: admin/class-bulk-page-duplicator-generators-admin.php:51
 #: admin/class-bulk-page-duplicator-generators-admin.php:52
-#: admin/views/generators-page.php:13
-#: admin/assets/js/save-generator.js:19
+#: admin/class-bulk-page-duplicator-tabs.php:35
+#: admin/views/generators-page.php:14
 msgid "Page Generators"
 msgstr ""
 
-#: admin/class-bulk-page-duplicator-generators-admin.php:127
+#: admin/class-bulk-page-duplicator-generators-admin.php:126
 #: admin/class-bulk-page-duplicator-settings-admin.php:81
 #: admin/class-bulk-page-duplicator-settings-admin.php:141
-#: admin/class-bulk-page-duplicator-sync-admin.php:162
+#: admin/class-bulk-page-duplicator-sync-admin.php:138
 msgid "You do not have permission to access this page."
 msgstr ""
 
-#: admin/class-bulk-page-duplicator-generators-admin.php:141
-#: admin/class-bulk-page-duplicator-generators-admin.php:173
-#: admin/class-bulk-page-duplicator-generators-admin.php:345
+#: admin/class-bulk-page-duplicator-generators-admin.php:140
+#: admin/class-bulk-page-duplicator-generators-admin.php:172
+#: admin/class-bulk-page-duplicator-generators-admin.php:344
 msgid "Generator not found."
 msgstr ""
 
-#: admin/class-bulk-page-duplicator-generators-admin.php:169
+#: admin/class-bulk-page-duplicator-generators-admin.php:168
 #: includes/class-bulk-page-duplicator-generators.php:205
 msgid "Please select a template of the chosen post type."
 msgstr ""
 
-#: admin/class-bulk-page-duplicator-generators-admin.php:171
+#: admin/class-bulk-page-duplicator-generators-admin.php:170
 #: includes/class-bulk-page-duplicator-generators.php:213
 #: admin/assets/js/bulk-page-duplicator.js:962
 #: admin/assets/js/bulk-page-duplicator.js:1140
-#: admin/assets/js/generators.js:282
-#: admin/assets/js/save-generator.js:59
+#: admin/assets/js/generators.js:285
+#: admin/assets/js/save-generator.js:54
 msgid "Please enter at least one placeholder."
 msgstr ""
 
-#: admin/class-bulk-page-duplicator-generators-admin.php:172
+#: admin/class-bulk-page-duplicator-generators-admin.php:171
 msgid "Removing rows moves their items to the trash. Please confirm the removal and save again."
 msgstr ""
 
 #. translators: %1$d: row number, %2$d: number of placeholders.
-#: admin/class-bulk-page-duplicator-generators-admin.php:176
+#: admin/class-bulk-page-duplicator-generators-admin.php:175
 #, php-format
 msgid "Row %1$d must have %2$d comma-separated values (one for each placeholder)."
 msgstr ""
 
-#: admin/class-bulk-page-duplicator-generators-admin.php:184
+#: admin/class-bulk-page-duplicator-generators-admin.php:183
 msgid "The generator could not be saved."
 msgstr ""
 
-#: admin/class-bulk-page-duplicator-generators-admin.php:189
+#: admin/class-bulk-page-duplicator-generators-admin.php:188
 msgid "Generator saved."
 msgstr ""
 
 #. translators: %d: number of items moved to the trash.
-#: admin/class-bulk-page-duplicator-generators-admin.php:192
+#: admin/class-bulk-page-duplicator-generators-admin.php:191
 #, php-format
 msgid "%d item of a removed row was moved to the trash."
 msgid_plural "%d items of removed rows were moved to the trash."
@@ -206,64 +209,59 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %d: number of items that could not be trashed.
-#: admin/class-bulk-page-duplicator-generators-admin.php:196
+#: admin/class-bulk-page-duplicator-generators-admin.php:195
 #, php-format
 msgid "%d item could not be moved to the trash."
 msgid_plural "%d items could not be moved to the trash."
 msgstr[0] ""
 msgstr[1] ""
 
-#: admin/class-bulk-page-duplicator-generators-admin.php:202
+#: admin/class-bulk-page-duplicator-generators-admin.php:201
 msgid "Generator deleted. Its generated items were kept."
 msgstr ""
 
-#: admin/class-bulk-page-duplicator-generators-admin.php:468
-#: admin/assets/js/generators.js:211
+#: admin/class-bulk-page-duplicator-generators-admin.php:467
+#: admin/assets/js/generators.js:214
 msgid "Not generated yet"
 msgstr ""
 
-#: admin/class-bulk-page-duplicator-generators-admin.php:472
-#: admin/class-bulk-page-duplicator-sync-admin.php:234
-#: admin/views/sync-page.php:55
-#: admin/views/sync-page.php:76
+#: admin/class-bulk-page-duplicator-generators-admin.php:471
+#: admin/class-bulk-page-duplicator-sync-admin.php:210
+#: admin/views/sync-page.php:51
+#: admin/views/sync-page.php:72
 #: includes/class-bulk-page-duplicator-sync.php:351
 #: includes/class-bulk-page-duplicator-sync.php:356
 msgid "(no title)"
 msgstr ""
 
-#: admin/class-bulk-page-duplicator-generators-admin.php:480
+#: admin/class-bulk-page-duplicator-generators-admin.php:479
 msgid "In trash"
 msgstr ""
 
-#: admin/class-bulk-page-duplicator-generators-admin.php:481
+#: admin/class-bulk-page-duplicator-generators-admin.php:480
 msgid "Changed: updates on next run"
 msgstr ""
 
-#: admin/class-bulk-page-duplicator-generators-admin.php:490
-#: admin/views/generators-page.php:56
+#: admin/class-bulk-page-duplicator-generators-admin.php:489
+#: admin/views/generators-page.php:55
 #: admin/assets/js/bulk-page-duplicator.js:1326
 #: admin/assets/js/sync.js:385
 msgid "Edit"
 msgstr ""
 
-#: admin/class-bulk-page-duplicator-generators-admin.php:494
+#: admin/class-bulk-page-duplicator-generators-admin.php:493
 msgid "View"
 msgstr ""
 
-#: admin/class-bulk-page-duplicator-generators-admin.php:494
+#: admin/class-bulk-page-duplicator-generators-admin.php:493
 #: admin/views/admin-page.php:176
-#: admin/views/sync-page.php:163
+#: admin/views/sync-page.php:159
 msgid "Preview"
 msgstr ""
 
 #: admin/class-bulk-page-duplicator-settings-admin.php:58
-#: admin/views/settings-page.php:16
-msgid "Page Duplicator Settings"
-msgstr ""
-
 #: admin/class-bulk-page-duplicator-settings-admin.php:59
-#: admin/class-bulk-page-duplicator-sync-admin.php:196
-msgid "Page Duplicator"
+msgid "Page Duplicator Settings"
 msgstr ""
 
 #: admin/class-bulk-page-duplicator-settings-admin.php:126
@@ -278,66 +276,70 @@ msgstr ""
 msgid "No thanks"
 msgstr ""
 
-#: admin/class-bulk-page-duplicator-sync-admin.php:87
-#: admin/class-bulk-page-duplicator-sync-admin.php:88
-#: admin/views/sync-page.php:16
+#: admin/class-bulk-page-duplicator-sync-admin.php:85
+#: admin/class-bulk-page-duplicator-sync-admin.php:86
+#: admin/class-bulk-page-duplicator-tabs.php:36
 msgid "Template Sync"
 msgstr ""
 
 #. translators: %s: number of generated items.
-#: admin/class-bulk-page-duplicator-sync-admin.php:222
-#: admin/views/sync-page.php:98
+#: admin/class-bulk-page-duplicator-sync-admin.php:198
+#: admin/views/sync-page.php:94
 #, php-format
 msgid "%s item was generated from this template."
 msgid_plural "%s items were generated from this template."
 msgstr[0] ""
 msgstr[1] ""
 
-#: admin/class-bulk-page-duplicator-sync-admin.php:226
-#: admin/views/sync-page.php:62
-#: admin/views/sync-page.php:155
+#: admin/class-bulk-page-duplicator-sync-admin.php:202
+#: admin/views/sync-page.php:58
+#: admin/views/sync-page.php:151
 #: admin/assets/js/sync.js:121
 msgid "Sync changes"
 msgstr ""
 
-#: admin/class-bulk-page-duplicator-sync-admin.php:227
+#: admin/class-bulk-page-duplicator-sync-admin.php:203
 msgid "Save your changes to this template first. You can preview the sync before anything is changed."
 msgstr ""
 
 #. translators: %s: link to the template.
-#: admin/class-bulk-page-duplicator-sync-admin.php:237
+#: admin/class-bulk-page-duplicator-sync-admin.php:213
 #, php-format
 msgid "Generated from the template %s."
 msgstr ""
 
-#: admin/class-bulk-page-duplicator-sync-admin.php:241
+#: admin/class-bulk-page-duplicator-sync-admin.php:217
 msgid "Generated from a template."
 msgstr ""
 
-#: admin/class-bulk-page-duplicator-sync-admin.php:244
+#: admin/class-bulk-page-duplicator-sync-admin.php:220
 msgid "If you edit this item by hand, template syncs skip it unless you choose to overwrite it."
 msgstr ""
 
-#: admin/class-bulk-page-duplicator-sync-admin.php:284
+#: admin/class-bulk-page-duplicator-sync-admin.php:260
 #: admin/assets/js/sync.js:262
 msgid "Select at least one thing to sync."
 msgstr ""
 
-#: admin/class-bulk-page-duplicator-sync-admin.php:289
+#: admin/class-bulk-page-duplicator-sync-admin.php:265
 msgid "Syncing titles or slugs needs to be confirmed."
 msgstr ""
 
-#: admin/class-bulk-page-duplicator-sync-admin.php:331
+#: admin/class-bulk-page-duplicator-sync-admin.php:307
 msgid "Too many items in one request."
 msgstr ""
 
+#: admin/class-bulk-page-duplicator-tabs.php:72
+msgid "Page Duplicator screens"
+msgstr ""
+
 #: admin/views/admin-page.php:30
-msgid "Changed a template? Sync the changes to the items generated from it."
+msgid "Create many pages or posts from one template, with different text on each. To copy a single item, click \"Duplicate\" under its title in the list."
 msgstr ""
 
 #: admin/views/admin-page.php:33
 #: admin/views/generator-edit.php:92
-#: admin/views/generators-page.php:29
+#: admin/views/generators-page.php:28
 msgid "Post Type"
 msgstr ""
 
@@ -408,8 +410,8 @@ msgstr ""
 
 #: admin/views/admin-page.php:93
 #: admin/views/generator-edit.php:225
-#: admin/assets/js/generators.js:214
-#: admin/assets/js/generators.js:233
+#: admin/assets/js/generators.js:217
+#: admin/assets/js/generators.js:236
 msgid "Remove"
 msgstr ""
 
@@ -525,7 +527,7 @@ msgid "Copy the template's categories, tags and other terms. Terms selected abov
 msgstr ""
 
 #: admin/views/admin-page.php:157
-#: admin/views/sync-page.php:145
+#: admin/views/sync-page.php:141
 msgid "Progress"
 msgstr ""
 
@@ -538,7 +540,7 @@ msgid "Start Duplication"
 msgstr ""
 
 #: admin/views/admin-page.php:171
-#: admin/views/sync-page.php:156
+#: admin/views/sync-page.php:152
 #: admin/assets/js/bulk-page-duplicator.js:1407
 #: admin/assets/js/sync.js:59
 msgid "Cancel"
@@ -685,7 +687,7 @@ msgid "Landing pages for different campaigns or audiences"
 msgstr ""
 
 #: admin/views/admin-page.php:236
-#: admin/views/sync-page.php:211
+#: admin/views/sync-page.php:207
 msgid "Results Log"
 msgstr ""
 
@@ -694,17 +696,17 @@ msgid "created"
 msgstr ""
 
 #: admin/views/admin-page.php:239
-#: admin/views/sync-page.php:214
+#: admin/views/sync-page.php:210
 msgid "skipped"
 msgstr ""
 
 #: admin/views/admin-page.php:240
-#: admin/views/sync-page.php:216
+#: admin/views/sync-page.php:212
 msgid "errors"
 msgstr ""
 
 #: admin/views/admin-page.php:244
-#: admin/views/sync-page.php:190
+#: admin/views/sync-page.php:186
 msgid "All"
 msgstr ""
 
@@ -817,26 +819,26 @@ msgstr ""
 msgid "Copy template terms"
 msgstr ""
 
-#: admin/views/generator-edit.php:67
+#: admin/views/generator-edit.php:68
 msgid "Edit Generator"
 msgstr ""
 
-#: admin/views/generator-edit.php:67
+#: admin/views/generator-edit.php:68
 msgid "New Generator"
 msgstr ""
 
-#: admin/views/generator-edit.php:69
+#: admin/views/generator-edit.php:70
 msgid "All Generators"
 msgstr ""
 
 #: admin/views/generator-edit.php:88
-#: admin/views/generators-page.php:27
+#: admin/views/generators-page.php:26
 msgid "Name"
 msgstr ""
 
 #: admin/views/generator-edit.php:102
-#: admin/views/generators-page.php:28
-#: admin/views/sync-page.php:44
+#: admin/views/generators-page.php:27
+#: admin/views/sync-page.php:40
 msgid "Template"
 msgstr ""
 
@@ -907,12 +909,12 @@ msgid "Generated Item"
 msgstr ""
 
 #: admin/views/generator-edit.php:207
-#: admin/views/sync-page.php:48
+#: admin/views/sync-page.php:44
 msgid "Actions"
 msgstr ""
 
 #: admin/views/generator-edit.php:221
-#: admin/assets/js/generators.js:207
+#: admin/assets/js/generators.js:210
 msgid "Row values"
 msgstr ""
 
@@ -958,251 +960,235 @@ msgstr ""
 msgid "Not run yet."
 msgstr ""
 
-#: admin/views/generators-page.php:14
+#: admin/views/generators-page.php:15
 msgid "Add New Generator"
 msgstr ""
 
-#: admin/views/generators-page.php:15
-msgid "One-off Bulk Duplication"
-msgstr ""
-
-#: admin/views/generators-page.php:22
+#: admin/views/generators-page.php:21
 msgid "A generator remembers a template, its placeholders and a list of rows. Run it again at any time: missing items are created, edited rows are re-rendered and removed rows are moved to the trash."
 msgstr ""
 
-#: admin/views/generators-page.php:30
+#: admin/views/generators-page.php:29
 msgid "Generated"
 msgstr ""
 
-#: admin/views/generators-page.php:31
+#: admin/views/generators-page.php:30
 msgid "Last Run"
 msgstr ""
 
-#: admin/views/generators-page.php:37
+#: admin/views/generators-page.php:36
 msgid "No generators yet. Create one, or use \"Save as Generator\" on the bulk duplication screen."
 msgstr ""
 
-#: admin/views/generators-page.php:57
+#: admin/views/generators-page.php:56
 msgid "Delete this generator? Its generated items will be kept."
 msgstr ""
 
-#: admin/views/generators-page.php:57
+#: admin/views/generators-page.php:56
 msgid "Delete"
 msgstr ""
 
-#: admin/views/generators-page.php:69
+#: admin/views/generators-page.php:68
 msgid "Template missing"
 msgstr ""
 
 #. translators: %1$d: number of generated items, %2$d: number of rows.
-#: admin/views/generators-page.php:76
+#: admin/views/generators-page.php:75
 #, php-format
 msgid "%1$d of %2$d rows"
 msgstr ""
 
-#: admin/views/generators-page.php:83
+#: admin/views/generators-page.php:82
 msgid "Never"
 msgstr ""
 
-#: admin/views/settings-page.php:18
+#: admin/views/settings-page.php:19
 msgid "To duplicate a page or post, hover over it in its list and click \"Duplicate\". You can also duplicate from the admin bar or while editing."
 msgstr ""
 
-#: admin/views/settings-page.php:21
-msgid "Go to Pages"
-msgstr ""
-
-#: admin/views/settings-page.php:22
-msgid "Create many copies at once with Bulk Duplicate"
-msgstr ""
-
-#: admin/views/settings-page.php:30
+#: admin/views/settings-page.php:27
 msgid "Status of the copy"
 msgstr ""
 
-#: admin/views/settings-page.php:37
+#: admin/views/settings-page.php:34
 msgid "People who are not allowed to publish always get a draft instead of a private or published copy."
 msgstr ""
 
-#: admin/views/settings-page.php:41
+#: admin/views/settings-page.php:38
 msgid "Text before the title"
 msgstr ""
 
-#: admin/views/settings-page.php:45
+#: admin/views/settings-page.php:42
 msgid "Text after the title"
 msgstr ""
 
-#: admin/views/settings-page.php:48
+#: admin/views/settings-page.php:45
 msgid "Leave both fields empty to keep the original title."
 msgstr ""
 
+#: admin/views/settings-page.php:49
 #: admin/views/settings-page.php:52
-#: admin/views/settings-page.php:55
 msgid "After duplicating"
 msgstr ""
 
+#: admin/views/settings-page.php:60
 #: admin/views/settings-page.php:63
-#: admin/views/settings-page.php:66
 msgid "Show Duplicate links for"
 msgstr ""
 
-#: admin/views/settings-page.php:72
+#: admin/views/settings-page.php:69
 msgid "WooCommerce products have their own Duplicate link."
 msgstr ""
 
+#: admin/views/settings-page.php:74
 #: admin/views/settings-page.php:77
-#: admin/views/settings-page.php:80
 msgid "Who can duplicate"
 msgstr ""
 
-#: admin/views/settings-page.php:85
+#: admin/views/settings-page.php:82
 msgid "Administrators can always duplicate. Everyone else can only duplicate items they are allowed to edit."
 msgstr ""
 
-#: admin/views/sync-page.php:17
-msgid "Back to Bulk Duplicate"
-msgstr ""
-
-#: admin/views/sync-page.php:22
-#: admin/views/sync-page.php:102
+#: admin/views/sync-page.php:18
+#: admin/views/sync-page.php:98
 msgid "Choose another template"
 msgstr ""
 
-#: admin/views/sync-page.php:37
+#: admin/views/sync-page.php:33
 msgid "Push changes you made to a template to the items generated from it. Choose a template:"
 msgstr ""
 
-#: admin/views/sync-page.php:39
+#: admin/views/sync-page.php:35
 msgid "No templates with generated items were found. Only items generated by recent versions of this plugin remember their template."
 msgstr ""
 
-#: admin/views/sync-page.php:45
+#: admin/views/sync-page.php:41
 msgid "Type"
 msgstr ""
 
-#: admin/views/sync-page.php:46
+#: admin/views/sync-page.php:42
 msgid "Generated items"
 msgstr ""
 
-#: admin/views/sync-page.php:47
+#: admin/views/sync-page.php:43
 msgid "Last modified"
 msgstr ""
 
-#: admin/views/sync-page.php:78
+#: admin/views/sync-page.php:74
 msgid "Removed from items when the template has none."
 msgstr ""
 
-#: admin/views/sync-page.php:79
+#: admin/views/sync-page.php:75
 msgid "Replaces the terms of each taxonomy the template uses. Terms chosen in the form when the items were generated are kept."
 msgstr ""
 
-#: admin/views/sync-page.php:80
+#: admin/views/sync-page.php:76
 msgid "Overwrites titles, including any you changed by hand."
 msgstr ""
 
-#: admin/views/sync-page.php:81
+#: admin/views/sync-page.php:77
 msgid "Changes URLs. WordPress redirects the old address of posts, but not of pages or other hierarchical types, so links to their old URLs will break."
 msgstr ""
 
 #. translators: %s: template title.
-#: admin/views/sync-page.php:89
+#: admin/views/sync-page.php:85
 #: admin/assets/js/bulk-page-duplicator.js:1526
 #, js-format,php-format
 msgid "Template: %s"
 msgstr ""
 
-#: admin/views/sync-page.php:107
+#: admin/views/sync-page.php:103
 msgid "There is nothing to sync for this template."
 msgstr ""
 
-#: admin/views/sync-page.php:110
+#: admin/views/sync-page.php:106
 msgid "Revisions are disabled for this content type, so a sync cannot be undone from the Revisions screen. Consider taking a backup first."
 msgstr ""
 
+#: admin/views/sync-page.php:111
 #: admin/views/sync-page.php:115
-#: admin/views/sync-page.php:119
 msgid "What to sync"
 msgstr ""
 
-#: admin/views/sync-page.php:116
+#: admin/views/sync-page.php:112
 msgid "Each item is re-rendered from the current template using the values it was generated with. Only the parts you select are written."
 msgstr ""
 
-#: admin/views/sync-page.php:117
+#: admin/views/sync-page.php:113
 msgid "Items managed by a page generator use the current values of their generator row. To change those values, edit the row in the generator."
 msgstr ""
 
-#: admin/views/sync-page.php:132
-#: admin/views/sync-page.php:134
+#: admin/views/sync-page.php:128
+#: admin/views/sync-page.php:130
 msgid "Use with care"
 msgstr ""
 
-#: admin/views/sync-page.php:154
+#: admin/views/sync-page.php:150
 msgid "Preview changes"
 msgstr ""
 
-#: admin/views/sync-page.php:158
+#: admin/views/sync-page.php:154
 msgid "A revision of each item is saved before it is changed, so you can undo a sync from the item's Revisions screen."
 msgstr ""
 
-#: admin/views/sync-page.php:167
-#: admin/views/sync-page.php:191
+#: admin/views/sync-page.php:163
+#: admin/views/sync-page.php:187
 msgid "Will update"
 msgstr ""
 
-#: admin/views/sync-page.php:171
+#: admin/views/sync-page.php:167
 msgid "Up to date"
 msgstr ""
 
-#: admin/views/sync-page.php:175
-#: admin/views/sync-page.php:192
+#: admin/views/sync-page.php:171
+#: admin/views/sync-page.php:188
 #: admin/assets/js/sync.js:85
 msgid "Edited by hand"
 msgstr ""
 
-#: admin/views/sync-page.php:179
-#: admin/views/sync-page.php:193
+#: admin/views/sync-page.php:175
+#: admin/views/sync-page.php:189
 #: admin/assets/js/sync.js:89
 msgid "Cannot sync"
 msgstr ""
 
-#: admin/views/sync-page.php:185
+#: admin/views/sync-page.php:181
 msgid "Also overwrite all items edited by hand"
 msgstr ""
 
-#: admin/views/sync-page.php:188
+#: admin/views/sync-page.php:184
 msgid "Items edited by hand since they were generated (or last synced) are skipped unless you tick \"Overwrite\" for them. \"Possibly edited\" means the item was generated before edit tracking existed and has been modified since."
 msgstr ""
 
-#: admin/views/sync-page.php:199
+#: admin/views/sync-page.php:195
 msgid "Item"
 msgstr ""
 
-#: admin/views/sync-page.php:200
+#: admin/views/sync-page.php:196
 msgid "State"
 msgstr ""
 
-#: admin/views/sync-page.php:201
+#: admin/views/sync-page.php:197
 msgid "Changes"
 msgstr ""
 
-#: admin/views/sync-page.php:202
+#: admin/views/sync-page.php:198
 msgid "Overwrite"
 msgstr ""
 
-#: admin/views/sync-page.php:213
+#: admin/views/sync-page.php:209
 msgid "updated"
 msgstr ""
 
-#: admin/views/sync-page.php:215
+#: admin/views/sync-page.php:211
 msgid "up to date"
 msgstr ""
 
-#: admin/views/sync-page.php:222
+#: admin/views/sync-page.php:218
 msgid "Recent Syncs"
 msgstr ""
 
-#: admin/views/sync-page.php:224
+#: admin/views/sync-page.php:220
 msgid "This template has not been synced yet."
 msgstr ""
 
@@ -1669,7 +1655,7 @@ msgid "No terms available"
 msgstr ""
 
 #: admin/assets/js/bulk-page-duplicator.js:851
-#: admin/assets/js/generators.js:248
+#: admin/assets/js/generators.js:251
 #, js-format
 msgid ""
 "Use the first row as column names?\n"
@@ -1703,8 +1689,8 @@ msgstr[1] ""
 
 #: admin/assets/js/bulk-page-duplicator.js:957
 #: admin/assets/js/bulk-page-duplicator.js:1135
-#: admin/assets/js/generators.js:277
-#: admin/assets/js/save-generator.js:55
+#: admin/assets/js/generators.js:280
+#: admin/assets/js/save-generator.js:50
 msgid "Please select a template."
 msgstr ""
 
@@ -1716,9 +1702,9 @@ msgstr ""
 #: admin/assets/js/bulk-page-duplicator.js:1016
 #: admin/assets/js/bulk-page-duplicator.js:1369
 #: admin/assets/js/bulk-page-duplicator.js:1590
-#: admin/assets/js/generators.js:380
-#: admin/assets/js/generators.js:437
-#: admin/assets/js/save-generator.js:109
+#: admin/assets/js/generators.js:383
+#: admin/assets/js/generators.js:440
+#: admin/assets/js/save-generator.js:104
 #: admin/assets/js/sync.js:198
 #, js-format
 msgid "Error: %s"
@@ -1801,7 +1787,7 @@ msgid "An error occurred during processing."
 msgstr ""
 
 #: admin/assets/js/bulk-page-duplicator.js:1377
-#: admin/assets/js/generators.js:411
+#: admin/assets/js/generators.js:414
 #, js-format
 msgid "AJAX Error: %s"
 msgstr ""
@@ -1861,16 +1847,16 @@ msgid "Deleting..."
 msgstr ""
 
 #: admin/assets/js/bulk-page-duplicator.js:1595
-#: admin/assets/js/generators.js:470
-#: admin/assets/js/save-generator.js:112
+#: admin/assets/js/generators.js:473
+#: admin/assets/js/save-generator.js:107
 msgid "An error occurred. Please try again."
 msgstr ""
 
-#: admin/assets/js/generators.js:233
+#: admin/assets/js/generators.js:236
 msgid "Undo"
 msgstr ""
 
-#: admin/assets/js/generators.js:305
+#: admin/assets/js/generators.js:308
 #, js-format
 msgid ""
 "Each row must have %1$d comma-separated values (one for each placeholder). Wrap a value that contains a comma in double quotes.\n"
@@ -1878,7 +1864,7 @@ msgid ""
 "Placeholders: %2$s"
 msgstr ""
 
-#: admin/assets/js/generators.js:316
+#: admin/assets/js/generators.js:319
 #, js-format
 msgid "%d removed row has a generated item. It will be moved to the trash. Continue?"
 msgid_plural "%d removed rows have generated items. They will be moved to the trash. Continue?"
@@ -1886,54 +1872,54 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: 1: percent done, 2: items done, 3: total items.
-#: admin/assets/js/generators.js:361
+#: admin/assets/js/generators.js:364
 #: admin/assets/js/sync.js:47
 #, js-format
 msgid "%1$d%% (%2$d of %3$d)"
 msgstr ""
 
-#: admin/assets/js/generators.js:403
+#: admin/assets/js/generators.js:406
 #, js-format
 msgid "Done: %1$d created, %2$d updated, %3$d linked, %4$d skipped, %5$d errors."
 msgstr ""
 
-#: admin/assets/js/generators.js:429
+#: admin/assets/js/generators.js:432
 msgid "Checking rows..."
 msgstr ""
 
-#: admin/assets/js/generators.js:445
+#: admin/assets/js/generators.js:448
 #, js-format
 msgid "%d existing item will be re-rendered from the template with its new values, overwriting manual edits to it. Press OK to update it, or Cancel to only create missing items."
 msgid_plural "%d existing items will be re-rendered from the template with their new values, overwriting manual edits to them. Press OK to update them, or Cancel to only create missing items."
 msgstr[0] ""
 msgstr[1] ""
 
-#: admin/assets/js/generators.js:453
+#: admin/assets/js/generators.js:456
 msgid "If a row's value appears in the slug, that item's URL changes too. Old page URLs are not redirected."
 msgstr ""
 
-#: admin/assets/js/generators.js:459
+#: admin/assets/js/generators.js:462
 msgid "Nothing to do: every row is up to date."
 msgstr ""
 
-#: admin/assets/js/generators.js:461
+#: admin/assets/js/generators.js:464
 #, js-format
 msgid "%d row's item is in the trash."
 msgid_plural "%d rows' items are in the trash."
 msgstr[0] ""
 msgstr[1] ""
 
-#: admin/assets/js/generators.js:476
+#: admin/assets/js/generators.js:479
 msgid "Generation is still running."
 msgstr ""
 
-#: admin/assets/js/save-generator.js:25
-#: admin/assets/js/save-generator.js:110
-#: admin/assets/js/save-generator.js:113
+#: admin/assets/js/save-generator.js:20
+#: admin/assets/js/save-generator.js:105
+#: admin/assets/js/save-generator.js:108
 msgid "Save as Generator"
 msgstr ""
 
-#: admin/assets/js/save-generator.js:66
+#: admin/assets/js/save-generator.js:61
 #, js-format
 msgid ""
 "Each line must have %1$d comma-separated values (one for each placeholder).\n"
@@ -1941,11 +1927,11 @@ msgid ""
 "Placeholders: %2$s"
 msgstr ""
 
-#: admin/assets/js/save-generator.js:74
+#: admin/assets/js/save-generator.js:69
 msgid "Name this generator:"
 msgstr ""
 
-#: admin/assets/js/save-generator.js:86
+#: admin/assets/js/save-generator.js:81
 msgid "Saving..."
 msgstr ""
 

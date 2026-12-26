@@ -44,7 +44,7 @@ class Bulk_Page_Duplicator_Generators_Admin {
 	}
 
 	/**
-	 * Register the Tools > Page Generators screen.
+	 * Register the Page Generators tab.
 	 */
 	public function add_admin_menu() {
 		add_management_page(
@@ -79,7 +79,6 @@ class Bulk_Page_Duplicator_Generators_Admin {
 			wp_localize_script('bpd-save-generator-js', 'bpd_save_generator', array(
 				'ajax_url' => admin_url('admin-ajax.php'),
 				'nonce'    => wp_create_nonce('bpd_generators'),
-				'list_url' => self::page_url(),
 			));
 			return;
 		}

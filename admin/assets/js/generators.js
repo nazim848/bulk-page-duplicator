@@ -3,6 +3,9 @@ jQuery(function ($) {
 	const _n = wp.i18n._n;
 	const sprintf = wp.i18n.sprintf;
 	const cfg = window.bpd_generators || {};
+	// wp_localize_script() sends numbers as strings, and "0" is truthy.
+	cfg.generator_id = parseInt(cfg.generator_id, 10) || 0;
+	cfg.autorun = parseInt(cfg.autorun, 10) === 1;
 
 	// List screen: confirm deletion.
 	$(document).on("click", ".bpd-delete-generator", function (e) {

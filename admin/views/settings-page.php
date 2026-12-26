@@ -13,13 +13,10 @@ $bpd_option = Bulk_Page_Duplicator_Settings::OPTION;
 $bpd_roles = Bulk_Page_Duplicator_Settings::get_role_choices();
 ?>
 <div class="wrap">
-	<h1><?php esc_html_e('Page Duplicator Settings', 'bulk-page-duplicator'); ?></h1>
+	<?php Bulk_Page_Duplicator_Tabs::render_header(Bulk_Page_Duplicator_Settings_Admin::PAGE_SLUG); ?>
+	<?php settings_errors(); ?>
 	<p>
 		<?php esc_html_e('To duplicate a page or post, hover over it in its list and click "Duplicate". You can also duplicate from the admin bar or while editing.', 'bulk-page-duplicator'); ?>
-	</p>
-	<p>
-		<a href="<?php echo esc_url(admin_url('edit.php?post_type=page')); ?>"><?php esc_html_e('Go to Pages', 'bulk-page-duplicator'); ?></a> |
-		<a href="<?php echo esc_url(admin_url('tools.php?page=bulk-page-duplicator')); ?>"><?php esc_html_e('Create many copies at once with Bulk Duplicate', 'bulk-page-duplicator'); ?></a>
 	</p>
 
 	<form action="options.php" method="post">

@@ -47,16 +47,16 @@ class Bulk_Page_Duplicator_Settings_Admin {
 	 * @return string
 	 */
 	public static function get_page_url() {
-		return admin_url('options-general.php?page=' . self::PAGE_SLUG);
+		return admin_url('tools.php?page=' . self::PAGE_SLUG);
 	}
 
 	/**
-	 * Register the Settings > Page Duplicator screen.
+	 * Register the Settings tab.
 	 */
 	public function add_admin_menu() {
-		add_options_page(
+		add_management_page(
 			__('Page Duplicator Settings', 'bulk-page-duplicator'),
-			__('Page Duplicator', 'bulk-page-duplicator'),
+			__('Page Duplicator Settings', 'bulk-page-duplicator'),
 			'manage_options',
 			self::PAGE_SLUG,
 			array($this, 'render_page')
@@ -103,7 +103,7 @@ class Bulk_Page_Duplicator_Settings_Admin {
 	 */
 	public function show_review_request() {
 		$screen = get_current_screen();
-		$screens = array('settings_page_' . self::PAGE_SLUG, 'tools_page_bulk-page-duplicator', 'tools_page_' . Bulk_Page_Duplicator_Generators_Admin::PAGE_SLUG);
+		$screens = array('tools_page_' . self::PAGE_SLUG, 'tools_page_bulk-page-duplicator', 'tools_page_' . Bulk_Page_Duplicator_Generators_Admin::PAGE_SLUG);
 		if (!$screen || !in_array($screen->id, $screens, true) || !current_user_can('manage_options')) {
 			return;
 		}

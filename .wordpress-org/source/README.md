@@ -15,4 +15,4 @@ here are removed there too.
 - Use a clean, disposable WordPress with demonstration content only. Do not show
   staging addresses, other plugins or real people.
 - Orange outlines mark the relevant control. Nothing is enlarged or redrawn.
-- 1–5 and 9 were captured for 1.4.0; 6–8 and 10 are unchanged from 1.3.0.
+- 1–5, 8 and 9 were captured for 1.4.0; 6, 7 and 10 are unchanged from 1.3.0.

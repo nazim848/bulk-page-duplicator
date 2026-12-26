@@ -32,8 +32,8 @@ class Bulk_Page_Duplicator_Admin {
 	 */
 	public function add_admin_menu() {
 		add_management_page(
-			__('Bulk Duplicate Pages & Posts', 'bulk-page-duplicator'),
-			__('Bulk Duplicate', 'bulk-page-duplicator'),
+			__('Page Duplicator', 'bulk-page-duplicator'),
+			__('Page Duplicator', 'bulk-page-duplicator'),
 			'manage_options',
 			'bulk-page-duplicator',
 			array($this, 'admin_page')

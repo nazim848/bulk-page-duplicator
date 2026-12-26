@@ -9,13 +9,9 @@
  * @var WP_Post|WP_Error|null         $bulk_page_duplicator_template
  */
 if (!defined('ABSPATH')) exit;
-
-$bulk_page_duplicator_main_url = admin_url('tools.php?page=bulk-page-duplicator');
 ?>
 <div class="wrap bpd-sync-wrap">
-	<h1 class="wp-heading-inline"><?php esc_html_e('Template Sync', 'bulk-page-duplicator'); ?></h1>
-	<a href="<?php echo esc_url($bulk_page_duplicator_main_url); ?>" class="page-title-action"><?php esc_html_e('Back to Bulk Duplicate', 'bulk-page-duplicator'); ?></a>
-	<hr class="wp-header-end">
+	<?php Bulk_Page_Duplicator_Tabs::render_header(Bulk_Page_Duplicator_Sync_Admin::PAGE_SLUG); ?>
 
 	<?php if (is_wp_error($bulk_page_duplicator_template)) : ?>
 		<div class="notice notice-error"><p><?php echo esc_html($bulk_page_duplicator_template->get_error_message()); ?></p></div>

@@ -13,11 +13,6 @@ jQuery(function ($) {
 		return;
 	}
 
-	// Link to the generators screen next to the page title.
-	const $title = $(".wrap > h1").first();
-	$title.addClass("wp-heading-inline");
-	$("<a>", { href: cfg.list_url, class: "page-title-action", text: __("Page Generators", "bulk-page-duplicator") }).insertAfter($title);
-
 	const $button = $("<button>", {
 		type: "button",
 		id: "bpd-save-as-generator",

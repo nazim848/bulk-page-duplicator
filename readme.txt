@@ -36,7 +36,7 @@ You will find the Duplicate link wherever you are working:
 The original is never changed.
 
 = Choose how duplicate pages and posts are made =
-Under `Settings > Page Duplicator` you can set:
+Under `Tools > Page Duplicator > Settings` you can set:
 
 * The status of the copy: draft, pending review, private or published.
 * Text to add before or after the title, such as "(Copy)".
@@ -61,7 +61,7 @@ Creating a page for every city, service or product? Build one page as a template
 2. Click `Install Now`, then `Activate`.
 3. Go to `Pages > All Pages`, hover over a page and click `Duplicate`.
 
-To change how copies are made, go to `Settings > Page Duplicator`. To create many pages from a template, go to `Tools > Bulk Duplicate`.
+To change how copies are made, go to `Tools > Page Duplicator > Settings`. To create many pages from a template, go to `Tools > Page Duplicator`.
 
 == Frequently Asked Questions ==
 
@@ -81,16 +81,16 @@ Yes. The Elementor layout is copied with the page. Beaver Builder and Bricks lay
 Yes, any public custom post type. WooCommerce products are the exception, because WooCommerce has its own Duplicate link that handles SKUs.
 
 = Can I publish the copy straight away? =
-Yes. Choose "Published" under `Settings > Page Duplicator`. People who are not allowed to publish still get a draft.
+Yes. Choose "Published" under `Tools > Page Duplicator > Settings`. People who are not allowed to publish still get a draft.
 
 = Can I remove "(Copy)" from the title? =
-Yes. Clear "Text after the title" under `Settings > Page Duplicator`, or replace it with your own text.
+Yes. Clear "Text after the title" under `Tools > Page Duplicator > Settings`, or replace it with your own text.
 
 = Who can duplicate pages and posts? =
-Anyone who can edit an item and create new items of that type. You can switch this off for individual roles in the settings. Bulk Duplicate, Page Generators and Template Sync are for administrators only.
+Anyone who can edit an item and create new items of that type. You can switch this off for individual roles in the settings. Bulk Duplicate, Page Generators, Template Sync and Settings are for administrators only.
 
 = How do I create many pages with different text? =
-1. Go to `Tools > Bulk Duplicate` and choose your template, for example "Plumber in London".
+1. Go to `Tools > Page Duplicator` and choose your template, for example "Plumber in London".
 2. Enter the text to replace: `London`.
 3. Add one value per line: `Manchester`, `Leeds`, `Bristol`.
 4. Click `Dry Run (Preview)` to check the result, then `Start Duplication`.
@@ -131,7 +131,7 @@ Run them as an administrator with `--user`:
 Remove `--dry-run` to apply the changes. `generator run` accepts `--no-update` to leave existing pages alone, and `sync` accepts `--overwrite-edited` to replace hand-edited pages.
 
 = What happened to Bulk Page Duplicator? =
-This is the same plugin with a new name. Your pages, generators and settings are unchanged, and the bulk tool is now at `Tools > Bulk Duplicate`.
+This is the same plugin with a new name. Your pages, generators and settings are unchanged, and the bulk tool is now at `Tools > Page Duplicator`.
 
 = Does uninstalling delete my copies? =
 No. Uninstalling removes the plugin's settings, history and generators. The pages and posts you created are kept.
@@ -155,13 +155,17 @@ No. Uninstalling removes the plugin's settings, history and generators. The page
 **New**
 
 * The plugin is now called "Duplicate Page & Post – Page Duplicator with Bulk Copy". Existing pages, generators, shortcodes and WP-CLI commands keep working.
-* Settings for one-click duplication (`Settings > Page Duplicator`): status of the copy, text before or after the title, where to go afterwards, and which post types and roles can use it.
+* Settings for one-click duplication (`Tools > Page Duplicator > Settings`): status of the copy, text before or after the title, where to go afterwards, and which post types and roles can use it.
 * "Settings" and "Bulk Duplicate" links on the Plugins screen.
 
 **Changed**
 
-* `Tools > Bulk Page Duplicator` is now `Tools > Bulk Duplicate`.
+* `Tools > Bulk Page Duplicator` is now `Tools > Page Duplicator`, with tabs for Bulk Duplicate, Page Generators, Template Sync and Settings. Old links still work.
 * Tested with WordPress 7.2.
+
+**Fixed**
+
+* Page Generators no longer run on their own. Opening or saving a generator could create its missing pages straight away; now pages are created only when you click "Save and Run".
 
 = 1.3.0 =
 **New**
@@ -230,7 +234,7 @@ No. Uninstalling removes the plugin's settings, history and generators. The page
 == Upgrade Notice ==
 
 = 1.4.0 =
-New name and new settings for one-click duplication: copy status, title text, redirect, post types and roles. The bulk tool is now at Tools > Bulk Duplicate.
+New name and new settings for one-click duplication: copy status, title text, redirect, post types and roles. Fixes Page Generators creating pages when only opened or saved. All screens are now under Tools > Page Duplicator.
 
 = 1.3.0 =
 Adds named CSV placeholders, custom field replacement, a Generated Pages List block/shortcode and WP-CLI. Exact-case placeholders now preserve input capitalization; preview existing templates with Dry Run.

@@ -56,8 +56,6 @@ class Bulk_Page_Duplicator_Sync_Admin {
 	 */
 	public function init() {
 		add_action('admin_menu', array($this, 'add_admin_page'));
-		add_action('admin_head', array($this, 'hide_admin_page'));
-		add_filter('submenu_file', array($this, 'highlight_submenu'));
 		add_action('admin_enqueue_scripts', array($this, 'enqueue_scripts'));
 		add_action('add_meta_boxes', array($this, 'add_meta_box'), 10, 2);
 		add_action('wp_ajax_bpd_sync_preview', array($this, 'ajax_preview'));
@@ -80,7 +78,7 @@ class Bulk_Page_Duplicator_Sync_Admin {
 	}
 
 	/**
-	 * Register the sync screen under Tools.
+	 * Register the Template Sync tab.
 	 */
 	public function add_admin_page() {
 		add_management_page(
@@ -90,28 +88,6 @@ class Bulk_Page_Duplicator_Sync_Admin {
 			self::PAGE_SLUG,
 			array($this, 'render_page')
 		);
-	}
-
-	/**
-	 * Keep the sync screen out of the menu; it is linked from Bulk Duplicate and the editor.
-	 */
-	public function hide_admin_page() {
-		remove_submenu_page('tools.php', self::PAGE_SLUG);
-	}
-
-	/**
-	 * Highlight Bulk Duplicate in the menu while on the sync screen.
-	 *
-	 * @param string|null $submenu_file Current submenu file.
-	 * @return string|null
-	 */
-	public function highlight_submenu($submenu_file) {
-		// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Read-only menu state.
-		$page = isset($_GET['page']) ? sanitize_key(wp_unslash($_GET['page'])) : '';
-		if (self::PAGE_SLUG === $page) {
-			return 'bulk-page-duplicator';
-		}
-		return $submenu_file;
 	}
 
 	/**

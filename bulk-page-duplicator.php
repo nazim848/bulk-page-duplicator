@@ -77,4 +77,8 @@ if (is_admin()) {
 	require_once BULK_PAGE_DUPLICATOR_PATH . 'admin/class-bulk-page-duplicator-settings-admin.php';
 	$bulk_page_duplicator_settings_admin = new Bulk_Page_Duplicator_Settings_Admin();
 	$bulk_page_duplicator_settings_admin->init();
+
+	require_once BULK_PAGE_DUPLICATOR_PATH . 'admin/class-bulk-page-duplicator-tabs.php';
+	$bulk_page_duplicator_tabs = new Bulk_Page_Duplicator_Tabs();
+	$bulk_page_duplicator_tabs->init();
 }

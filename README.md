@@ -7,9 +7,9 @@ A free WordPress plugin to duplicate any page, post or custom post type with one
 ## Features
 
 - One-click Duplicate in post lists, the admin bar, the block editor and the classic editor, plus a bulk action.
-- Settings for the copy's status, title text, redirect, post types and roles (Settings > Page Duplicator).
+- Settings for the copy's status, title text, redirect, post types and roles (Tools > Page Duplicator > Settings).
 - Copies custom fields, terms, featured images, SEO data (Yoast, Rank Math, AIOSEO, SEOPress) and page builder layouts (Elementor, Beaver Builder, Bricks).
-- Bulk Duplicate (Tools > Bulk Duplicate): text replacement, CSV import, dry run and rollback.
+- Bulk Duplicate (Tools > Page Duplicator): text replacement, CSV import, dry run and rollback.
 - Page Generators, Template Sync, a Generated Pages List block and WP-CLI commands.
 
 See [readme.txt](readme.txt) for full documentation.
@@ -20,7 +20,8 @@ See [readme.txt](readme.txt) for full documentation.
 
 - New name, with one-click duplication first.
 - Settings for one-click duplication: status, title text, redirect, post types and roles.
-- Tools > Bulk Page Duplicator is now Tools > Bulk Duplicate.
+- Tools > Bulk Page Duplicator is now Tools > Page Duplicator, with a tab for each screen.
+- Fixed Page Generators running when only opened or saved.
 - Tested with WordPress 7.2.
 
 ### 1.3.0
